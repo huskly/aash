@@ -304,6 +304,9 @@ describe('fetchFromMorphoApi', () => {
     assert.equal(loans[0].accruedBorrowInterestUsd, 12.34);
     assert.ok(queries.length >= 1);
     assert.doesNotMatch(queries[0]!, /\buniqueKey\b/);
+    const [v2, legacy] = queries[0]!.split(/\bvaultPositions\s*\{/);
+    assert.match(v2!, /\bvaultV2Positions\s*\{[\s\S]*\bpnlUsd\b/);
+    assert.doesNotMatch(legacy!, /\bpnlUsd\b/);
     assert.doesNotMatch(queries[0]!, /\boracleAddress\b/);
     assert.doesNotMatch(queries[0]!, /\bpriceUsd\b/);
     assert.match(queries[0]!, /\bborrowPnl\b/);

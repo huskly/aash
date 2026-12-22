@@ -94,7 +94,6 @@ export type RawMorphoVaultPosition = {
     assets: string;
     assetsUsd: number | null;
     shares: string;
-    pnlUsd?: number | null;
   };
 };
 
@@ -209,7 +208,6 @@ const MORPHO_POSITIONS_QUERY = `
           assets
           assetsUsd
           shares
-          pnlUsd
         }
       }
     }
@@ -464,13 +462,7 @@ function buildMorphoVaultV2Positions(positions: RawMorphoVaultV2Position[]): Mor
 
 function buildMorphoVaultPositions(positions: RawMorphoVaultPosition[]): MorphoVaultPosition[] {
   return positions.flatMap((pos) =>
-    buildMorphoVaultPosition(
-      pos.vault,
-      pos.state.assets,
-      pos.state.assetsUsd,
-      pos.state.shares,
-      pos.state.pnlUsd,
-    ),
+    buildMorphoVaultPosition(pos.vault, pos.state.assets, pos.state.assetsUsd, pos.state.shares),
   );
 }
 

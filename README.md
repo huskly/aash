@@ -39,7 +39,7 @@
   - Aave V3: `proto_mainnet_v3`, `proto_lido_v3`
   - Morpho Blue: isolated markets (fetched from Morpho GraphQL API)
   - Morpho Midnight: fixed-rate, fixed-term borrow positions (fetched from the Morpho Midnight REST API), shown as `midnight_<COLLATERAL>_<LOAN>_<maturity date>`. Debt is the amount owed at maturity, which is what Midnight's liquidation check uses, so HF and liquidation prices match the protocol. Accrued interest spreads the fixed interest (amount owed at maturity minus the principal received) in equal daily amounts from position open to maturity. Lend positions are not shown, and the watchdog does not rescue Midnight loans.
-  - Morpho Vaults: vault deposits such as `Steakhouse Reservoir USDC`
+  - Morpho Vaults: vault deposits such as `Steakhouse Reservoir USDC`. Accrued earnings are available only for V2 vaults.
 - Support for multiple loans/borrowed assets plus supply-only vault deposits.
 - Top-level portfolio metrics roll up all detected positions:
   - Loan-risk metrics stay loan-only (average health factor, borrow power used, repay coverage)
