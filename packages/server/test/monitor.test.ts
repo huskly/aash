@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { DEFAULT_BORROW_RATE_CONFIG } from '@aave-monitor/core';
 import { Monitor, type BorrowRateAlertState } from '../src/monitor.js';
 import { logger } from '../src/logger.js';
 import { RateHistoryDb } from '../src/rateHistoryDb.js';
@@ -84,6 +85,7 @@ function createConfig(): AlertConfig {
     },
     borrowRate: {
       enabled: false,
+      threshold: 0.0525,
       cooldownMs: 30 * 60 * 1000,
     },
   };
@@ -648,8 +650,7 @@ function createBorrowRateConfig(overrides: Partial<AlertConfig['borrowRate']> = 
   return {
     ...createConfig(),
     borrowRate: {
-      enabled: true,
-      cooldownMs: 30 * 60 * 1000,
+      ...DEFAULT_BORROW_RATE_CONFIG,
       ...overrides,
     },
   };
@@ -795,6 +796,12 @@ test('borrow rate alert: below→above transition sends high alert, above→belo
     await pollMonitor(monitor, true);
     assert.equal(sentMessages.length, 2);
     assert.match(sentMessages[1]!.text, /BORROW RATE NORMALIZED/);
+
+    // Lowering the threshold should alert on the next poll even at the same rate.
+    config.borrowRate.threshold = 0.035;
+    await pollMonitor(monitor, true);
+    assert.equal(sentMessages.length, 3);
+    assert.match(sentMessages[2]!.text, /threshold: 3\.50%/);
   } finally {
     globalThis.fetch = originalFetch;
   }

@@ -20,12 +20,14 @@ test('parseConfigBody accepts valid borrow rate config', () => {
   const parsed = parseConfigBody({
     borrowRate: {
       enabled: true,
+      threshold: 0.0525,
       cooldownMs: 600_000,
     },
   });
 
   assert.ok('data' in parsed);
   assert.equal(parsed.data.borrowRate?.enabled, true);
+  assert.equal(parsed.data.borrowRate?.threshold, 0.0525);
   assert.equal(parsed.data.borrowRate?.cooldownMs, 600_000);
 });
 
@@ -49,4 +51,10 @@ test('parseConfigBody accepts partial borrow rate config', () => {
   assert.ok('data' in parsed);
   assert.equal(parsed.data.borrowRate?.enabled, false);
   assert.equal(parsed.data.borrowRate?.cooldownMs, undefined);
+});
+
+test('borrow rate threshold must be positive', () => {
+  for (const threshold of [0, -0.01]) {
+    assert.ok('error' in parseConfigBody({ borrowRate: { threshold } }));
+  }
 });

@@ -6,7 +6,6 @@ import {
   type ReserveTelemetry,
   type Zone,
   type ZoneName,
-  BORROW_RATE_ALERT_THRESHOLD,
   classifyZone,
   isWorsening,
   isImproving,
@@ -484,7 +483,6 @@ export class Monitor {
     }
 
     // Borrow-rate alert pass — independent of HF zone transitions.
-    // Fires when a loan's weighted borrow rate crosses BORROW_RATE_ALERT_THRESHOLD.
     const activeRateKeys = new Set<string>();
     if (config.borrowRate.enabled) {
       for (const loan of loans) {
@@ -495,7 +493,7 @@ export class Monitor {
         const rateKey = `${address}-${loan.id}`;
         activeRateKeys.add(rateKey);
         const existingRate = this.borrowRateStates.get(rateKey);
-        const threshold = BORROW_RATE_ALERT_THRESHOLD;
+        const { threshold } = config.borrowRate;
 
         if (!existingRate) {
           const isAbove = currentRate >= threshold;

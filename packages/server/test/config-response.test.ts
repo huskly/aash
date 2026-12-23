@@ -39,6 +39,7 @@ test('serializeConfig includes borrow rate settings', () => {
     },
     borrowRate: {
       enabled: true,
+      threshold: 0.0525,
       cooldownMs: 600_000,
     },
   };

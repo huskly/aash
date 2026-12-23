@@ -144,6 +144,7 @@ test('load() merges missing borrowRate fields from defaults', () => {
     const borrowRate = storage.get().borrowRate;
 
     assert.equal(borrowRate.enabled, true);
+    assert.equal(borrowRate.threshold, 0.042);
     assert.equal(borrowRate.cooldownMs, 30 * 60 * 1000);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -160,9 +161,10 @@ test('update() merges partial borrowRate config with existing', () => {
       borrowRate: { enabled: false, cooldownMs: 600_000 },
     });
 
-    storage.update({ borrowRate: { cooldownMs: 900_000 } });
+    storage.update({ borrowRate: { cooldownMs: 900_000, threshold: 0.0525 } });
 
-    const borrowRate = storage.get().borrowRate;
+    const borrowRate = new ConfigStorage(configPath).get().borrowRate;
+    assert.equal(borrowRate.threshold, 0.0525);
     assert.equal(borrowRate.enabled, false);
     assert.equal(borrowRate.cooldownMs, 900_000);
   } finally {

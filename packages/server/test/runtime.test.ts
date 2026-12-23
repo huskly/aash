@@ -49,6 +49,7 @@ function createConfig(walletEnabled: boolean): AlertConfig {
     },
     borrowRate: {
       enabled: false,
+      threshold: 0.0525,
       cooldownMs: 30 * 60 * 1000,
     },
   };

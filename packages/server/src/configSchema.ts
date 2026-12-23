@@ -52,6 +52,7 @@ export const partialAlertConfigSchema = z
     borrowRate: z
       .object({
         enabled: z.boolean(),
+        threshold: z.number().positive(),
         cooldownMs: z.number().positive(),
       })
       .partial(),

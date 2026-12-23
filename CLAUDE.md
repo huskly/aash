@@ -65,7 +65,7 @@ Backend server notes:
 - Watchdog can optionally run layer-0 pre-rescue in the HF buffer band `[triggerHF, preRescueTriggerHF)`: `MorphoVaultWithdrawV1` withdraws matching debt-token liquidity from an approved Morpho ERC-4626 vault into the monitored wallet before layer-1 rescue is needed.
 - Watchdog is fully wired: monitor integration, `GET /api/watchdog/status` endpoint, `/watchdog` Telegram command, config via `GET/PUT /api/config`, and dashboard settings controls for watchdog fields.
 - `GET /api/config` and `PUT /api/config` round-trip both `watchdog` and `borrowRate` settings so dashboard/server alert config stays in sync.
-- Borrow-rate alerts fire when a loan's weighted borrow rate crosses the hardcoded `BORROW_RATE_ALERT_THRESHOLD` (4.5%). They replace the old market-utilization alert; only the alert was removed — telemetry, the dashboard "Utilization %" column, and the utilization curve chart all stay.
+- Borrow-rate alerts fire when a loan's weighted borrow rate reaches or exceeds `borrowRate.threshold` (decimal, default `0.042`). Edit it as a percentage in Server settings → Borrow Rate Alerts. They replace the old market-utilization alert; only the alert was removed — telemetry, the dashboard "Utilization %" column, and the utilization curve chart all stay.
 - `zones[].maxHF` accepts JSON `null` on `PUT /api/config` and is normalized to `Infinity` (important because JSON serialization turns `Infinity` into `null`).
 - Legacy configs that omit one or more zones are hydrated back to the full default six-zone set by name, so runtime, `/api/config`, and the dashboard stay aligned.
 - Monitor runtime is driven by enabled wallets (not Telegram enablement), so watchdog polling can run without Telegram configured.

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, Plus, Send, Settings, Trash2, X } from 'lucide-react';
 import {
-  BORROW_RATE_ALERT_THRESHOLD,
   DEFAULT_BORROW_RATE_CONFIG,
   DEFAULT_POLLING_CONFIG,
   DEFAULT_WATCHDOG_CONFIG,
@@ -814,9 +813,39 @@ function ServerSettingsPanel({ onClose }: { onClose: () => void }) {
                     </label>
 
                     <p className="text-xs text-muted-foreground">
-                      Alerts when a loan&apos;s weighted borrow rate crosses{' '}
-                      <b>{(BORROW_RATE_ALERT_THRESHOLD * 100).toFixed(2)}%</b>.
+                      Alerts when a loan&apos;s weighted borrow rate reaches or exceeds the
+                      threshold.
                     </p>
+
+                    <label className="grid gap-1.5 text-sm">
+                      <span className="text-muted-foreground">Alert threshold (%)</span>
+                      <Input
+                        key={config.borrowRate.threshold}
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        defaultValue={(config.borrowRate.threshold * 100).toFixed(2)}
+                        onBlur={(e) => {
+                          const input = e.currentTarget;
+                          if (!input.validity.valid) {
+                            input.value = input.defaultValue;
+                            pushToast({
+                              title: 'Enter a positive percentage with up to two decimal places.',
+                              variant: 'error',
+                            });
+                            return;
+                          }
+                          if (input.valueAsNumber !== Number(input.defaultValue)) {
+                            updateBorrowRate(
+                              { threshold: input.valueAsNumber / 100 },
+                              { persist: true },
+                            );
+                          }
+                        }}
+                        className="w-[100px]"
+                      />
+                    </label>
 
                     <label className="grid gap-1.5 text-sm">
                       <span className="text-muted-foreground">Alert cooldown (minutes)</span>

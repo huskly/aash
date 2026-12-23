@@ -198,6 +198,8 @@ A backend monitoring service can poll your positions and send Telegram alerts wh
 On server startup, Telegram command metadata is synced with `setMyCommands`, so the in-app slash-command menu matches the backend command handlers.
 The Telegram `/status` command includes a loan-focused portfolio summary with average health factor, Net APY, total collateral, total debt, portfolio borrow power used, and repay coverage (USD and %), plus each loan's current borrow rate and utilization percentage.
 Loan-specific Telegram alerts, reminders, recoveries, all-clear messages, and watchdog notices include the current borrow rate percentage for that loan.
+
+In **Server settings → Borrow Rate Alerts**, set **Alert threshold (%)** (default **4.2%**). Enter `5.25` for 5.25%. The setting saves when you leave the field. The monitor checks each loan’s weighted borrow rate against it on the next poll, subject to the alert cooldown.
 Watchdog dry-run/live notices and action logs include the authoritative projected HF from the rescue contract preview.
 Each `/status` loan row uses the human-readable market name, so Morpho positions display labels like `morpho_cbBTC_USDC` instead of raw market IDs.
 The `/status` footer shows `Last updated` with both an absolute timestamp and relative time (e.g. `3 minutes ago`).

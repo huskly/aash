@@ -199,6 +199,8 @@ export type InterestRateCurvePoint = {
 };
 
 export type BorrowRateConfig = {
+  /** Weighted borrow rate as a decimal (0.042 = 4.2%). */
+  threshold: number;
   enabled: boolean;
   /** Cooldown between alerts for the same loan (ms). */
   cooldownMs: number;

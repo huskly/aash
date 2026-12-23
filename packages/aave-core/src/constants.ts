@@ -84,11 +84,9 @@ export const DEFAULT_POLLING_CONFIG: PollingConfig = {
   cooldownMs: 30 * 60 * 1000,
 };
 
-/** Borrow-rate threshold (decimal, e.g. 0.045 = 4.5%) above which a high-rate alert fires. */
-export const BORROW_RATE_ALERT_THRESHOLD = 0.045;
-
 export const DEFAULT_BORROW_RATE_CONFIG: BorrowRateConfig = {
   enabled: true,
+  threshold: 0.042,
   cooldownMs: 30 * 60 * 1000,
 };
 

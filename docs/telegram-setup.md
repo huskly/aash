@@ -117,6 +117,7 @@ For the open-ended top zone (`safe`), `maxHF` may be sent as `null` in JSON and 
 - **Worsening zones** notify immediately (e.g. Comfort to Watch, Watch to Alert).
 - **Critical zone** bypasses debounce — instant notification.
 - Loan-specific alerts, reminders, recoveries, all-clear messages, and watchdog notices include the current borrow rate percentage for that loan.
+- In **Server settings → Borrow Rate Alerts**, set **Alert threshold (%)** (default **4.2%**). Enter `5.25` for 5.25%. The setting saves when you leave the field. The monitor checks each loan’s weighted borrow rate against it on the next poll, subject to the alert cooldown.
 - Watchdog dry-run/live notices and action logs include projected HF from the rescue contract preview; regular status and zone alerts only show current HF.
 - Pre-rescue dry-run/live notices show the current HF buffer band and the Morpho vault withdrawal amount when the watchdog plans to move debt-token liquidity from a vault into the monitored wallet.
 - Other zone transitions require **2 consecutive checks** (~10 min) before alerting.
